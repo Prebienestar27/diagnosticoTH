@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autodiagnóstico Estratégico de Talento, Bienestar y Cultura (Edición 2027) | Soluciones Prebienestar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              950: '#071b2e',
+              900: '#0b2944',
+              800: '#103c62',
+              700: '#155282',
+              teal: '#0d9488',
+              emerald: '#059669',
+              amber: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos complementarios para impresión limpia a PDF y transiciones suaves */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-teal-600 selection:text-white">
+  <!-- Encabezado Corporativo Fijo -->
+  <header class="bg-brand-950 text-white border-b border-brand-800/70 sticky top-0 z-30 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          type="button"
+          id="headerLogoBtn"
+          class="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-xl p-1 min-w-0"
+        >
+          <div id="headerLogoContainer" class="shrink-0"></div>
+          <div class="hidden sm:block border-l border-white/15 pl-3 min-w-0">
+            <div class="text-xs font-bold tracking-tight text-white group-hover:text-teal-300 transition-colors truncate">
+              Autodiagnóstico Estratégico 2027
+            </div>
+            <div class="text-[11px] text-slate-300 truncate">
+              Talento, Bienestar y Cultura • SAS
+            </div>
+          </div>
+        </button>
+
+        <input
+          type="file"
+          id="customLogoInput"
+          accept="image/*"
+          class="hidden"
+          aria-label="Subir archivo de logo alternativo"
+        />
+        <button
+          type="button"
+          id="uploadLogoBtn"
+          title="Cambiar o previsualizar archivo de logo en este navegador"
+          class="hidden lg:inline-flex items-center gap-1 text-[11px] font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0"
+        >
+          <span>Logo</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a
+          href="https://www.solucionesprebienestar.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 hover:text-white px-3 py-2 rounded-lg border border-slate-700 hover:border-teal-500/60 transition-colors"
+        >
+          <span>www.solucionesprebienestar.com</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+        <button
+          type="button"
+          id="openLeadsAdminBtn"
+          title="Acceso exclusivo para consultores de Soluciones Prebienestar SAS"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white bg-white/10 hover:bg-teal-600/90 border border-white/20 hover:border-teal-400/50 px-3 py-2 rounded-xl transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Consultores</span>
+          <span id="leadsCountBadge" class="hidden bg-brand-950 text-teal-300 text-[11px] font-bold px-1.5 py-0.5 rounded-md">0</span>
+        </button>
+        <button
+          type="button"
+          id="resetAllBtn"
+          class="text-xs font-semibold text-teal-200 hover:text-white bg-brand-900 hover:bg-brand-800 border border-teal-500/40 px-3 py-2 rounded-xl transition-colors cursor-pointer"
+        >
+          Reiniciar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor de Notificaciones / Mensajes no bloqueantes -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- Contenido Principal -->
+  <main id="appRoot" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10"></main>
+
+  <!-- Pie de Página Corporativo -->
+  <footer class="bg-brand-950 text-slate-300 border-t border-brand-800/70 mt-12 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div>
+          <p class="font-bold text-white text-base mb-1">Soluciones Prebienestar SAS</p>
+          <p class="text-slate-300 text-xs leading-relaxed">
+            Acompañamos a las Mipymes y organizaciones en Gestión Integral del Talento Humano; SST, Bienestar y Cultura Organizacional; e Innovación, Sostenibilidad y Transformación Organizacional.
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-teal-300 text-xs uppercase tracking-wider mb-2">Consultores Especialistas</p>
+          <ul class="text-xs space-y-1 text-slate-200">
+            <li>• Luis Carlos Pérez</li>
+            <li>• Lady Johana Suárez</li>
+            <li>• Fernando Bermúdez</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-teal-300 text-xs uppercase tracking-wider mb-2">Canales Directos</p>
+          <div class="text-xs space-y-1.5">
+            <p>
+              Web:
+              <a href="https://www.solucionesprebienestar.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-300">
+                www.solucionesprebienestar.com
+              </a>
+            </p>
+            <p>
+              WhatsApp:
+              <a href="https://wa.me/573203968660" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-300">
+                +57 320 396 8660
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 mt-6 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <span>© 2026–2027 Soluciones Prebienestar SAS. Todos los derechos reservados.</span>
+        <span>Tratamiento de datos conforme a la Ley 1581 de 2012 (Colombia)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * AUTODIAGNÓSTICO ESTRATÉGICO DE TALENTO, BIENESTAR Y CULTURA (EDICIÓN 2027)
+     * Aplicación web interactiva para Soluciones Prebienestar SAS.
+     * Incluye guardado en la nube, panel de gestión de resultados/leads y
+     * autorización legal de tratamiento de datos personales (Ley 1581 de 2012).
+     */
+
+    // =========================================================================
+    // 0. INICIALIZACIÓN DE SERVICIOS EN LA NUBE Y AUTENTICACIÓN
+    // =========================================================================
+
+    const PRODUCTION_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC_oPQSqoF0M6ph-6AAeAtI1Z1ZbIleg9U",
+      authDomain: "prebienestar-diagnostico.firebaseapp.com",
+      projectId: "prebienestar-diagnostico",
+      storageBucket: "prebienestar-diagnostico.firebasestorage.app",
+      messagingSenderId: "217669777446",
+      appId: "1:217669777446:web:7fc12270e1b9ee0c6d0ee7",
+      measurementId: "G-13659YGN74"
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'prebienestar-diagnostico-2027';
+    const ADMIN_ACCESS_CODE = 'prebienestar2027';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudStatus = 'connecting'; // 'connecting' | 'ready' | 'offline'
+    let cloudSubmissions = [];
+    let isAdminAuthenticated = false;
+    let adminFilterStatus = 'ALL';
+    let adminSearchTerm = '';
+    let selectedAdminSubmissionId = null;
+
+    // Verificar si se abrió con parámetro directo de equipo (?admin=prebienestar2027)
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('admin') === ADMIN_ACCESS_CODE) {
+        isAdminAuthenticated = true;
+      }
+    } catch (e) {
+      // Ignorar si el entorno restringe URLSearchParams
+    }
+
+    async function initCloudServices() {
+      try {
+        const firebaseConfig =
+          typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : PRODUCTION_FIREBASE_CONFIG;
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        cloudStatus = 'ready';
+        subscribeToCloudSubmissions();
+      } catch (err) {
+        console.warn('No se pudo conectar con Firestore:', err);
+        cloudStatus = 'offline';
+        renderApp();
+      }
+    }
+
+    async function saveDiagnosticToCloud(diagnosis) {
+      if (!db || !currentUser) {
+        return { saved: false, reason: 'offline' };
+      }
+      try {
+        const c = appState.company;
+        const payload = {
+          companyName: c.companyName.trim(),
+          leaderName: c.leaderName.trim(),
+          leaderRole: c.leaderRole.trim(),
+          email: c.email.trim(),
+          whatsapp: c.whatsapp.trim(),
+          sector: c.sector,
+          size: c.size,
+          dataPolicyAccepted: Boolean(appState.dataPolicyAccepted),
+          dataPolicyAcceptedAt: appState.dataPolicyAcceptedAt || new Date().toISOString(),
+          globalPct: diagnosis.globalPct,
+          globalAvg: diagnosis.globalAvg,
+          globalLevelLabel: diagnosis.globalLevel.label,
+          topStrengthTitle: diagnosis.topStrength.shortName,
+          topStrengthPct: diagnosis.topStrength.attainmentPct,
+          topOpportunityTitle: diagnosis.topOpportunity.shortName,
+          topOpportunityPct: diagnosis.topOpportunity.attainmentPct,
+          challenge2027: appState.challenge2027.trim(),
+          pillarScoresJson: JSON.stringify(
+            diagnosis.pillarResults.map((p) => ({
+              id: p.id,
+              shortName: p.shortName,
+              pct: p.attainmentPct,
+              avg: p.avg,
+              level: p.level.label
+            }))
+          ),
+          answersJson: JSON.stringify(appState.answers),
+          followUpStatus: 'Nuevo lead',
+          createdAt: new Date().toISOString(),
+          createdByUid: currentUser.uid
+        };
+
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'diagnosticos_2027');
+        const docRef = await addDoc(colRef, payload);
+        return { saved: true, id: docRef.id };
+      } catch (err) {
+        console.error('Error guardando diagnóstico en Firestore:', err);
+        return { saved: false, reason: 'error' };
+      }
+    }
+
+    function subscribeToCloudSubmissions() {
+      if (!db || !currentUser) return;
+      try {
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'diagnosticos_2027');
+        onSnapshot(
+          colRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((d) => {
+              list.push({ id: d.id, ...d.data() });
+            });
+            list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            cloudSubmissions = list;
+            updateLeadsBadge();
+            if (appState.adminViewOpen && isAdminAuthenticated) {
+              renderApp();
+            }
+          },
+          (err) => {
+            console.warn('Error en suscripción de diagnósticos:', err);
+          }
+        );
+      } catch (err) {
+        console.warn('No se pudo suscribir a Firestore:', err);
+      }
+    }
+
+    function updateLeadsBadge() {
+      const badge = document.getElementById('leadsCountBadge');
+      if (!badge) return;
+      if (isAdminAuthenticated && cloudSubmissions.length > 0) {
+        badge.textContent = String(cloudSubmissions.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    async function updateSubmissionStatus(docId, newStatus) {
+      if (!db || !currentUser || !docId) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'diagnosticos_2027', docId);
+        await updateDoc(ref, { followUpStatus: newStatus });
+        showToast(`Estado actualizado a "${newStatus}".`, 'success');
+      } catch (err) {
+        showToast('No se pudo actualizar el estado en la nube.', 'warn');
+      }
+    }
+
+    async function deleteSubmissionRecord(docId) {
+      if (!db || !currentUser || !docId) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'diagnosticos_2027', docId);
+        await deleteDoc(ref);
+        if (selectedAdminSubmissionId === docId) {
+          selectedAdminSubmissionId = null;
+        }
+        showToast('Registro eliminado de la base de datos.', 'info');
+      } catch (err) {
+        showToast('No se pudo eliminar el registro.', 'warn');
+      }
+    }
+
+    // =========================================================================
+    // 1. LOGOTIPO OFICIAL PREBIENESTAR SOLUCIONES SAS
+    // =========================================================================
+
+    let customLogoDataUrl = '';
+
+    function renderOfficialPrebienestarLogo(variant = 'header') {
+      const isReport = variant === 'report';
+      const wrapperClasses = isReport
+        ? 'inline-flex items-center bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 shadow-xs'
+        : 'inline-flex items-center bg-white px-2.5 py-1.5 rounded-xl border border-slate-200/90 shadow-xs';
+      const svgHeightClass = isReport ? 'h-9 sm:h-11 w-auto' : 'h-8 sm:h-9 w-auto';
+
+      if (customLogoDataUrl) {
+        return `
+          <span class="${wrapperClasses}">
+            <img src="${customLogoDataUrl}" alt="Prebienestar Soluciones SAS" class="${svgHeightClass} object-contain" />
+          </span>
+        `;
+      }
+
+      const gradId = `pbIconGrad_${variant}_${Math.random().toString(36).slice(2, 7)}`;
+
+      return `
+        <span class="${wrapperClasses}" aria-label="Prebienestar Soluciones SAS">
+          <svg
+            viewBox="0 0 430 125"
+            class="${svgHeightClass}"
+            role="img"
+            aria-label="Logo Prebienestar Soluciones SAS"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="${gradId}" x1="12%" y1="10%" x2="88%" y2="92%">
+                <stop offset="0%" stop-color="#69C4DF" />
+                <stop offset="55%" stop-color="#87D2E6" />
+                <stop offset="100%" stop-color="#A6E0EE" />
+              </linearGradient>
+            </defs>
+
+            <!-- Isotipo: figura estilizada / hoja en degradado celeste-turquesa -->
+            <circle cx="54" cy="24" r="10.5" fill="url(#${gradId})" />
+            <path
+              d="M 10 14 C 26 15, 38 25, 43 44 C 46 32, 58 23, 76 23 C 92 23, 102 32, 102 45 C 102 58, 91 66, 75 68 C 91 71, 100 81, 100 94 C 100 107, 89 116, 73 116 C 53 116, 40 99, 40 74 C 40 53, 30 28, 10 14 Z
+                 M 74 32 C 57 32, 49 46, 49 63 C 58 63, 66 59, 71 53 C 66 62, 58 67, 49 69 C 49 89, 58 106, 73 106 C 84 106, 90 100, 90 92 C 90 82, 81 74, 65 72 L 65 65 C 82 63, 91 55, 91 45 C 91 37, 84 32, 74 32 Z"
+              fill="url(#${gradId})"
+              fill-rule="evenodd"
+            />
+
+            <!-- Palabra "pre" en celeste suave -->
+            <text
+              x="108"
+              y="40"
+              fill="#8AD4E6"
+              font-family="Inter, 'Segoe UI', Arial, sans-serif"
+              font-size="26"
+              font-weight="500"
+              letter-spacing="-0.3"
+            >pre</text>
+
+            <!-- Palabra "ienestar" en verde corporativo -->
+            <text
+              x="108"
+              y="81"
+              fill="#2E9D57"
+              font-family="Inter, 'Segoe UI', Arial, sans-serif"
+              font-size="56"
+              font-weight="600"
+              letter-spacing="-1.2"
+            >ienestar</text>
+
+            <!-- Etiqueta "SAS" en recuadro negro -->
+            <rect x="334" y="66" width="38" height="15" rx="1.5" fill="#0B0F14" />
+            <text
+              x="353"
+              y="77.2"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Inter, 'Segoe UI', Arial, sans-serif"
+              font-size="10.5"
+              font-weight="700"
+              letter-spacing="1.6"
+            >SAS</text>
+
+            <!-- Subtítulo "SOLUCIONES" espaciado en negro -->
+            <text
+              x="111"
+              y="105"
+              fill="#0B0F14"
+              font-family="Inter, 'Segoe UI', Arial, sans-serif"
+              font-size="16.5"
+              font-weight="500"
+              letter-spacing="12.2"
+            >SOLUCIONES</text>
+          </svg>
+        </span>
+      `;
+    }
+
+    // =========================================================================
+    // 2. DATOS DEL INSTRUMENTO Y PORTAFOLIO DE SOLUCIONES PREBIENESTAR
+    // =========================================================================
+
+    const STORAGE_KEY = 'prebienestar_diagnostico_2027_v2';
+
+    const SCALE_OPTIONS = [
+      {
+        value: 1,
+        shortLabel: '1 • No implementado',
+        title: 'No lo tenemos / Improvisado',
+        desc: 'Se resuelve sobre la marcha, sin lineamientos ni responsable claro.'
+      },
+      {
+        value: 2,
+        shortLabel: '2 • Básico / Parcial',
+        title: 'Básico o aislado',
+        desc: 'Existe alguna práctica puntual, pero no se aplica de forma constante.'
+      },
+      {
+        value: 3,
+        shortLabel: '3 • Estructurado',
+        title: 'Definido y en práctica',
+        desc: 'Está documentado, es conocido por los líderes y se aplica regularmente.'
+      },
+      {
+        value: 4,
+        shortLabel: '4 • Estratégico y medido',
+        title: 'Estandarizado con indicadores',
+        desc: 'Se mide con datos, mejora continuamente e impulsa resultados del negocio.'
+      }
+    ];
+
+    const SECTORS = [
+      'Servicios Profesionales y Consultoría',
+      'Comercio y Retail',
+      'Industria y Manufactura',
+      'Tecnología, Software y Telecomunicaciones',
+      'Transporte, Logística y Cadena de Suministro',
+      'Salud, Bienestar y Educación',
+      'Construcción, Inmobiliario y Propiedad Horizontal',
+      'Otro sector económico'
+    ];
+
+    const COMPANY_SIZES = [
+      '1 a 10 colaboradores',
+      '11 a 50 colaboradores',
+      '51 a 200 colaboradores',
+      'Más de 200 colaboradores'
+    ];
+
+    const PILLARS = [
+      {
+        id: 'atraccion',
+        stepNumber: 2,
+        shortName: 'Atracción y Selección',
+        title: 'Pilar 1: Atracción y Selección Estratégica',
+        subtitle: 'Evalúa qué tan estructurada y objetiva es la incorporación de talento clave para el negocio.',
+        portfolioLine: 'Gestión Integral del Talento Humano (Talent Acquisition)',
+        questions: [
+          {
+            id: 'q1',
+            text: 'Tenemos claramente identificados los perfiles y talentos clave que necesitamos atraer hoy y hacia 2027 para cumplir las metas del negocio.'
+          },
+          {
+            id: 'q2',
+            text: 'Utilizamos una propuesta de valor al empleado (marca empleadora) y canales efectivos para atraer candidatos calificados más allá de referidos urgentes.'
+          },
+          {
+            id: 'q3',
+            text: 'Nuestras decisiones de selección se basan en entrevistas estructuradas por competencias, pruebas objetivas y ajuste cultural con la empresa.'
+          }
+        ],
+        strengthTip: 'Cuentan con criterios claros para atraer e incorporar personas alineadas a la cultura y necesidades del negocio.',
+        gapTip: 'La contratación reactiva o basada solo en intuición aumenta el riesgo de rotación temprana y costos ocultos de reemplazo.',
+        recommendation: 'Estandarizar matrices de selección por competencias, guías de entrevista para líderes y una propuesta de valor empleador atractiva para Mipymes.'
+      },
+      {
+        id: 'onboarding',
+        stepNumber: 3,
+        shortName: 'Cargos y Onboarding',
+        title: 'Pilar 2: Diseño de Cargos y Onboarding',
+        subtitle: 'Mide la claridad de roles, responsabilidades y la velocidad con la que un nuevo ingreso se vuelve productivo.',
+        portfolioLine: 'Gestión Integral del Talento Humano (Estructura y Onboarding)',
+        questions: [
+          {
+            id: 'q4',
+            text: 'Contamos con descripciones de cargo actualizadas que conectan las funciones, autonomía e indicadores de cada puesto con la estrategia de la empresa.'
+          },
+          {
+            id: 'q5',
+            text: 'Ejecutamos un proceso formal de inducción (corporativa, del puesto y en SST) que integra al nuevo colaborador desde su primer día.'
+          },
+          {
+            id: 'q6',
+            text: 'Realizamos seguimiento estructurado durante los primeros 90 días para asegurar adaptación, acompañamiento del líder y curva rápida de productividad.'
+          }
+        ],
+        strengthTip: 'Sus colaboradores entienden qué se espera de su rol y cuentan con una ruta clara de aterrizaje desde el ingreso.',
+        gapTip: 'La falta de perfiles claros y de seguimiento en los primeros 90 días genera reprocesos, fricciones entre áreas y abandono temprano.',
+        recommendation: 'Actualizar los perfiles de cargo con enfoque en resultados y desplegar una ruta de Onboarding de 90 días con hitos de evaluación.'
+      },
+      {
+        id: 'desempeno',
+        stepNumber: 4,
+        shortName: 'Desempeño y Formación',
+        title: 'Pilar 3: Desempeño, Formación y Desarrollo',
+        subtitle: 'Analiza cómo se miden los resultados, cómo se cierran brechas de conocimiento y cómo se retiene al talento.',
+        portfolioLine: 'Gestión Integral del Talento Humano (Formación y Desarrollo)',
+        questions: [
+          {
+            id: 'q7',
+            text: 'Evaluamos el desempeño del equipo mediante objetivos e indicadores claros, y no únicamente por percepciones subjetivas.'
+          },
+          {
+            id: 'q8',
+            text: 'Los líderes brindan retroalimentación (feedback) periódica y constructiva para corregir desviaciones a tiempo y reconocer logros.'
+          },
+          {
+            id: 'q9',
+            text: 'Nuestro plan de capacitación responde a brechas reales de competencias y resultados del negocio, más allá de cumplir requisitos aislados.'
+          },
+          {
+            id: 'q10',
+            text: 'Tenemos identificadas a las personas clave de la operación y aplicamos acciones concretas para desarrollarlas y retenerlas.'
+          }
+        ],
+        strengthTip: 'Existe cultura de seguimiento a resultados, aprendizaje continuo y reconocimiento del talento clave.',
+        gapTip: 'Sin indicadores de desempeño ni planes de desarrollo focalizados, los mejores colaboradores pierden motivación y se estanca la productividad.',
+        recommendation: 'Implementar un modelo ágil de evaluación por objetivos, rutas de aprendizaje experiencial y un mapa de retención de talento crítico.'
+      },
+      {
+        id: 'bienestar',
+        stepNumber: 5,
+        shortName: 'Bienestar, Clima y SST',
+        title: 'Pilar 4: Bienestar, Clima y Cultura Organizacional',
+        subtitle: 'Evalúa la salud psicosocial, el entorno preventivo de SST, la convivencia y el estilo de liderazgo.',
+        portfolioLine: 'SST, Bienestar y Cultura Organizacional',
+        questions: [
+          {
+            id: 'q11',
+            text: 'Medimos periódicamente el clima laboral y los factores de riesgo psicosocial, ejecutando planes de intervención con impacto real.'
+          },
+          {
+            id: 'q12',
+            text: 'Contamos con programas estructurados de bienestar integral y calidad de vida laboral que fortalecen el compromiso y reducen el ausentismo.'
+          },
+          {
+            id: 'q13',
+            text: 'Integramos la Seguridad y Salud en el Trabajo (SG-SST) y la prevención del acoso/convivencia laboral como parte viva de nuestra cultura diaria.'
+          },
+          {
+            id: 'q14',
+            text: 'Nuestros líderes cuentan con herramientas de comunicación, empatía y gestión de equipos para sostener un ambiente saludable bajo presión.'
+          }
+        ],
+        strengthTip: 'La organización equilibra el cumplimiento normativo con una cultura real de cuidado, bienestar y liderazgo cercano.',
+        gapTip: 'El desgaste emocional, el riesgo psicosocial no gestionado o un SG-SST meramente documental afectan el clima, el ausentismo y la exposición legal.',
+        recommendation: 'Articular el SG-SST y la batería de riesgo psicosocial con programas lúdicos y vivenciales de bienestar, convivencia y fortalecimiento de líderes.'
+      },
+      {
+        id: 'transformacion',
+        stepNumber: 6,
+        shortName: 'Transformación 2027',
+        title: 'Pilar 5: Transformación y Gestión del Cambio',
+        subtitle: 'Mide la agilidad del equipo para adoptar tecnología, mejorar procesos y adaptarse a los retos del 2027.',
+        portfolioLine: 'Innovación, Sostenibilidad y Transformación Organizacional',
+        questions: [
+          {
+            id: 'q15',
+            text: 'Acompañamos activamente a los equipos cuando implementamos nuevos procesos, herramientas digitales o cambios organizacionales para evitar resistencia.'
+          },
+          {
+            id: 'q16',
+            text: 'Promovemos la mejora continua, la sostenibilidad y la participación de los colaboradores en soluciones innovadoras para el negocio.'
+          }
+        ],
+        strengthTip: 'El equipo demuestra apertura al cambio, adopción tecnológica y mentalidad de mejora continua hacia 2027.',
+        gapTip: 'Cuando los cambios operativos o digitales se imponen sin acompañamiento cultural, la ejecución se frena y aumenta la fricción interna.',
+        recommendation: 'Diseñar un plan de gestión del cambio y talleres de innovación/intraemprendimiento que preparen a los equipos para la operación 2027.'
+      }
+    ];
+
+    const TOTAL_STEPS = 7;
+
+    // =========================================================================
+    // 3. ESTADO DE LA APLICACIÓN Y PERSISTENCIA
+    // =========================================================================
+
+    function getDefaultState() {
+      return {
+        currentStep: 0,
+        adminViewOpen: false,
+        showAdminLoginModal: false,
+        adminLoginError: '',
+        showDataPolicyModal: false,
+        company: {
+          companyName: '',
+          leaderName: '',
+          leaderRole: '',
+          email: '',
+          whatsapp: '',
+          sector: '',
+          size: ''
+        },
+        dataPolicyAccepted: false,
+        dataPolicyAcceptedAt: null,
+        answers: {},
+        challenge2027: '',
+        reportGenerated: false,
+        generatedAt: null,
+        lastSavedCloudId: null
+      };
+    }
+
+    let appState = getDefaultState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignorar si el almacenamiento local está restringido
+      }
+    }
+
+    // =========================================================================
+    // 4. UTILIDADES Y MOTOR DE CÁLCULO DIAGNÓSTICO
+    // =========================================================================
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const styles = {
+        info: 'bg-brand-900 text-white border-brand-700',
+        warn: 'bg-amber-600 text-white border-amber-500',
+        success: 'bg-emerald-700 text-white border-emerald-500'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto border rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium shadow-xl transition-all duration-300 fade-in ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        setTimeout(() => toast.remove(), 280);
+      }, 3600);
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+      for (const p of PILLARS) {
+        for (const q of p.questions) {
+          if (appState.answers[q.id] >= 1 && appState.answers[q.id] <= 4) {
+            count++;
+          }
+        }
+      }
+      return count;
+    }
+
+    function classifyMaturity(percentage) {
+      if (percentage < 45) {
+        return {
+          label: 'Reactivo / Inicial',
+          badgeClass: 'bg-rose-100 text-rose-800 border-rose-200',
+          barClass: 'bg-rose-500',
+          summary: 'La gestión humana opera principalmente atendiendo urgencias del día a día. Ordenar roles, selección y bienestar tendrá un impacto inmediato en estabilidad y productividad.'
+        };
+      }
+      if (percentage < 68) {
+        return {
+          label: 'En Construcción',
+          badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+          barClass: 'bg-amber-500',
+          summary: 'Ya existen bases valiosas, pero su aplicación aún depende de esfuerzos aislados. Estandarizar procesos clave preparará a la empresa para escalar en 2027 sin fricciones.'
+        };
+      }
+      if (percentage < 85) {
+        return {
+          label: 'Consolidado',
+          badgeClass: 'bg-teal-100 text-teal-800 border-teal-200',
+          barClass: 'bg-teal-600',
+          summary: 'Cuentan con prácticas claras y consistentes en la mayoría de frentes. El siguiente salto hacia 2027 está en medir indicadores de impacto y potenciar líderes.'
+        };
+      }
+      return {
+        label: 'Estratégico / Alto Desempeño',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        barClass: 'bg-emerald-600',
+        summary: 'El talento, el bienestar y la cultura son motores visibles de competitividad. El foco para 2027 es sostener la innovación, la analítica y la sucesión del liderazgo.'
+      };
+    }
+
+    function computeFullDiagnosis() {
+      const pillarResults = PILLARS.map((pillar) => {
+        const qCount = pillar.questions.length;
+        const maxPoints = qCount * 4;
+        let rawPoints = 0;
+        let weakest = null;
+        let strongest = null;
+
+        for (const q of pillar.questions) {
+          const val = Number(appState.answers[q.id]) || 1;
+          rawPoints += val;
+          if (!weakest || val < weakest.score) {
+            weakest = { id: q.id, text: q.text, score: val };
+          }
+          if (!strongest || val > strongest.score) {
+            strongest = { id: q.id, text: q.text, score: val };
+          }
+        }
+
+        const attainmentPct = Math.round((rawPoints / maxPoints) * 100);
+        const avg = Number((rawPoints / qCount).toFixed(1));
+        const level = classifyMaturity(attainmentPct);
+
+        return {
+          ...pillar,
+          rawPoints,
+          maxPoints,
+          attainmentPct,
+          avg,
+          level,
+          weakest,
+          strongest
+        };
+      });
+
+      const totalScore = pillarResults.reduce((acc, p) => acc + p.rawPoints, 0);
+      const maxTotalScore = pillarResults.reduce((acc, p) => acc + p.maxPoints, 0);
+      const globalPct = Math.round((totalScore / maxTotalScore) * 100);
+      const globalAvg = Number((totalScore / 16).toFixed(1));
+      const globalLevel = classifyMaturity(globalPct);
+
+      const sortedByScoreAsc = [...pillarResults].sort((a, b) => a.attainmentPct - b.attainmentPct);
+      const topOpportunity = sortedByScoreAsc[0];
+      const secondOpportunity = sortedByScoreAsc[1];
+      const topStrength = sortedByScoreAsc[sortedByScoreAsc.length - 1];
+
+      return {
+        pillarResults,
+        totalScore,
+        maxTotalScore,
+        globalPct,
+        globalAvg,
+        globalLevel,
+        topOpportunity,
+        secondOpportunity,
+        topStrength
+      };
+    }
+
+    function buildWhatsAppReviewUrl(diag) {
+      const company = appState.company.companyName.trim() || 'mi empresa';
+      const leader = appState.company.leaderName.trim();
+      const greeting = leader ? `Hola equipo de Soluciones Prebienestar, soy ${leader} de ${company}.` : `Hola equipo de Soluciones Prebienestar, les escribo desde ${company}.`;
+      const text =
+        `${greeting} Acabo de completar el Autodiagnóstico Estratégico 2027:\n` +
+        `• Madurez Global: ${diag.globalPct}% (${diag.globalLevel.label})\n` +
+        `• Brecha prioritaria: ${diag.topOpportunity.shortName} (${diag.topOpportunity.attainmentPct}%)\n` +
+        `• Fortaleza principal: ${diag.topStrength.shortName} (${diag.topStrength.attainmentPct}%)\n` +
+        `Me gustaría agendar la sesión gratuita de 20 minutos para revisar el plan de mejora 2027.`;
+
+      return `https://wa.me/573203968660?text=${encodeURIComponent(text)}`;
+    }
+
+    // =========================================================================
+    // 5. GRÁFICO DE RADAR SVG RESPONSIVO (5 PILARES)
+    // =========================================================================
+
+    function renderRadarChartSVG(pillarResults) {
+      const size = 340;
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxR = 104;
+      const levels = [25, 50, 75, 100];
+      const totalAxes = pillarResults.length;
+
+      const getPoint = (axisIdx, pct) => {
+        const angle = -Math.PI / 2 + (axisIdx * 2 * Math.PI) / totalAxes;
+        const r = (Math.max(0, Math.min(100, pct)) / 100) * maxR;
+        return {
+          x: cx + r * Math.cos(angle),
+          y: cy + r * Math.sin(angle)
+        };
+      };
+
+      const gridPolygons = levels
+        .map((lvl) => {
+          const pts = pillarResults
+            .map((_, idx) => {
+              const p = getPoint(idx, lvl);
+              return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+            })
+            .join(' ');
+          return `<polygon points="${pts}" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="${lvl === 100 ? 'none' : '3,3'}" />`;
+        })
+        .join('');
+
+      const axisLines = pillarResults
+        .map((_, idx) => {
+          const end = getPoint(idx, 100);
+          return `<line x1="${cx}" y1="${cy}" x2="${end.x.toFixed(1)}" y2="${end.y.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />`;
+        })
+        .join('');
+
+      const dataPoints = pillarResults.map((pr, idx) => getPoint(idx, pr.attainmentPct));
+      const dataPolygonStr = dataPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+      const vertexCircles = dataPoints
+        .map(
+          (p) =>
+            `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="2" />`
+        )
+        .join('');
+
+      const axisLabels = pillarResults
+        .map((pr, idx) => {
+          const labelPt = getPoint(idx, 128);
+          let anchor = 'middle';
+          if (labelPt.x < cx - 18) anchor = 'end';
+          if (labelPt.x > cx + 18) anchor = 'start';
+
+          return `
+            <text
+              x="${labelPt.x.toFixed(1)}"
+              y="${(labelPt.y - 3).toFixed(1)}"
+              text-anchor="${anchor}"
+              fill="#0f172a"
+              font-size="10.5"
+              font-weight="700"
+            >${escapeHtml(pr.shortName)}</text>
+            <text
+              x="${labelPt.x.toFixed(1)}"
+              y="${(labelPt.y + 10).toFixed(1)}"
+              text-anchor="${anchor}"
+              fill="#0d9488"
+              font-size="10"
+              font-weight="800"
+            >${pr.attainmentPct}%</text>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="w-full flex flex-col items-center justify-center">
+          <svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[340px] h-auto overflow-visible" role="img" aria-label="Gráfico de radar de madurez por pilar">
+            ${gridPolygons}
+            ${axisLines}
+            <polygon
+              points="${dataPolygonStr}"
+              fill="rgba(13, 148, 136, 0.22)"
+              stroke="#0d9488"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            ${vertexCircles}
+            ${axisLabels}
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. VISTAS DE LA APLICACIÓN
+    // =========================================================================
+
+    function renderWelcomeView() {
+      const answered = getAnsweredCount();
+      const hasProgress = answered > 0 || Boolean(appState.company.companyName);
+
+      return `
+        <section class="fade-in space-y-8">
+          <div class="bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl border border-brand-700/60 relative overflow-hidden">
+            <div class="max-w-3xl space-y-5 relative z-10">
+              <div class="flex flex-wrap items-center gap-3">
+                ${renderOfficialPrebienestarLogo('report')}
+                <div class="inline-flex items-center gap-2 bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                  <span>Herramienta Gratuita para Mipymes • Edición 2027</span>
+                </div>
+              </div>
+
+              <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                Autodiagnóstico Estratégico de Talento, Bienestar y Cultura
+              </h1>
+
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+                Evalúa en menos de <strong>4 minutos</strong> el nivel de madurez de tus procesos de gestión humana y cultura organizacional. Obtén al instante un <strong>Mini-Informe Ejecutivo</strong> con mapa de radar, brechas prioritarias y recomendaciones prácticas para preparar tu equipo hacia 2027.
+              </p>
+
+              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button
+                  type="button"
+                  id="startDiagnosisBtn"
+                  class="inline-flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 text-brand-950 font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg transition-all cursor-pointer"
+                >
+                  <span>${hasProgress ? 'Continuar Diagnóstico' : 'Comenzar Diagnóstico Gratuito'}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+
+                ${
+                  appState.reportGenerated
+                    ? `<button
+                        type="button"
+                        id="viewSavedReportBtn"
+                        class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm px-5 py-3.5 rounded-2xl transition-colors cursor-pointer"
+                      >
+                        Ver último informe generado
+                      </button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjetas de Beneficios / Qué evalúa -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 font-bold flex items-center justify-center mb-4">
+                16
+              </div>
+              <h2 class="font-bold text-slate-900 text-base mb-1.5">16 Preguntas Estratégicas</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Distribuidas en 5 pilares críticos: Atracción, Cargos y Onboarding, Desempeño y Formación, Bienestar/Clima/SST y Transformación 2027.
+              </p>
+            </div>
+
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 font-bold flex items-center justify-center mb-4">
+                1-4
+              </div>
+              <h2 class="font-bold text-slate-900 text-base mb-1.5">Escala Clara de Madurez</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Identifica de forma objetiva qué prácticas están improvisadas (1) y cuáles ya operan con indicadores y aporte estratégico (4).
+              </p>
+            </div>
+
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 font-bold flex items-center justify-center mb-4">
+                PDF
+              </div>
+              <h2 class="font-bold text-slate-900 text-base mb-1.5">Mini-Informe al Instante</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Visualiza tu gráfico de radar, detecta tu brecha #1 y descarga o imprime tu reporte ejecutivo listo para presentar a gerencia.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStepIndicator() {
+      const answered = getAnsweredCount();
+      const progressPct = Math.round((answered / 16) * 100);
+      const stepLabels = [
+        { num: 1, label: 'Empresa' },
+        { num: 2, label: 'Pilar 1' },
+        { num: 3, label: 'Pilar 2' },
+        { num: 4, label: 'Pilar 3' },
+        { num: 5, label: 'Pilar 4' },
+        { num: 6, label: 'Pilar 5' },
+        { num: 7, label: 'Reto 2027' }
+      ];
+
+      return `
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm mb-6 no-print">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div class="text-xs sm:text-sm font-bold text-slate-800">
+              Paso ${appState.currentStep} de ${TOTAL_STEPS}
+            </div>
+            <div class="text-xs font-semibold text-teal-700">
+              Avance del cuestionario: ${answered}/16 preguntas (${progressPct}%)
+            </div>
+          </div>
+
+          <!-- Barra de progreso -->
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+            <div
+              class="h-full bg-gradient-to-r from-brand-800 via-teal-600 to-emerald-500 transition-all duration-300 rounded-full"
+              style="width: ${Math.max(8, Math.round((appState.currentStep / TOTAL_STEPS) * 100))}%"
+            ></div>
+          </div>
+
+          <!-- Navegación rápida por pasos -->
+          <div class="grid grid-cols-7 gap-1.5">
+            ${stepLabels
+              .map((s) => {
+                const isActive = appState.currentStep === s.num;
+                const isPast = appState.currentStep > s.num;
+                return `
+                  <button
+                    type="button"
+                    data-jump-step="${s.num}"
+                    class="py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-center transition-colors cursor-pointer truncate ${
+                      isActive
+                        ? 'bg-brand-900 text-white shadow-xs'
+                        : isPast
+                        ? 'bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100'
+                        : 'bg-slate-50 text-slate-500 border border-slate-200/80 hover:bg-slate-100'
+                    }"
+                  >
+                    ${escapeHtml(s.label)}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompanyStepView() {
+      const c = appState.company;
+      return `
+        <section class="fade-in bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="border-b border-slate-100 pb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Sección 0 • Contexto Empresarial</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Cuéntanos sobre tu organización</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Estos datos personalizan el encabezado de tu Mini-Informe Ejecutivo y permiten contextualizar tus resultados.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="companyNameInput" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                Nombre de la empresa <span class="text-rose-600">*</span>
+              </label>
+              <input
+                id="companyNameInput"
+                type="text"
+                value="${escapeHtml(c.companyName)}"
+                placeholder="Ej. Grupo Empresarial Andino SAS"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+              />
+            </div>
+
+            <div>
+              <label for="sectorSelect" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                Sector económico
+              </label>
+              <select
+                id="sectorSelect"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+              >
+                <option value="">Selecciona un sector...</option>
+                ${SECTORS.map(
+                  (sec) =>
+                    `<option value="${escapeHtml(sec)}" ${c.sector === sec ? 'selected' : ''}>${escapeHtml(sec)}</option>`
+                ).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label for="leaderNameInput" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                Tu nombre completo <span class="text-rose-600">*</span>
+              </label>
+              <input
+                id="leaderNameInput"
+                type="text"
+                value="${escapeHtml(c.leaderName)}"
+                placeholder="Ej. Carolina Mendoza"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+              />
+            </div>
+
+            <div>
+              <label for="leaderRoleInput" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                Cargo actual
+              </label>
+              <input
+                id="leaderRoleInput"
+                type="text"
+                value="${escapeHtml(c.leaderRole)}"
+                placeholder="Ej. Gerente General / Líder de Talento Humano"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+              />
+            </div>
+
+            <div>
+              <label for="emailInput" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                Correo electrónico de contacto <span class="text-rose-600">*</span>
+              </label>
+              <input
+                id="emailInput"
+                type="email"
+                value="${escapeHtml(c.email)}"
+                placeholder="correo@tuempresa.com"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+              />
+            </div>
+
+            <div>
+              <label for="whatsappInput" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                Número de WhatsApp
+              </label>
+              <input
+                id="whatsappInput"
+                type="tel"
+                value="${escapeHtml(c.whatsapp)}"
+                placeholder="Ej. +57 310 000 0000"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs sm:text-sm font-semibold text-slate-800 mb-2">
+              Número de colaboradores actuales
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              ${COMPANY_SIZES.map((sz) => {
+                const selected = c.size === sz;
+                return `
+                  <button
+                    type="button"
+                    data-company-size="${escapeHtml(sz)}"
+                    class="p-3 rounded-xl border text-xs sm:text-sm font-semibold text-left transition-all cursor-pointer ${
+                      selected
+                        ? 'bg-teal-600 text-white border-teal-600 shadow-xs'
+                        : 'bg-slate-50 hover:bg-teal-50 text-slate-700 border-slate-200'
+                    }"
+                  >
+                    ${escapeHtml(sz)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Cláusula Legal de Protección de Datos Personales (Ley 1581 de 2012) -->
+          <div class="bg-slate-50 border ${appState.dataPolicyAccepted ? 'border-teal-300 bg-teal-50/40' : 'border-slate-200'} rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <label for="dataPolicyCheckbox" class="flex items-start gap-3 cursor-pointer">
+              <input
+                id="dataPolicyCheckbox"
+                type="checkbox"
+                ${appState.dataPolicyAccepted ? 'checked' : ''}
+                class="mt-1 w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500 cursor-pointer shrink-0"
+              />
+              <span class="text-xs text-slate-700 leading-relaxed">
+                <strong>Autorización de Tratamiento de Datos Personales (Ley 1581 de 2012):</strong> De manera previa, expresa e informada, autorizo a <strong>Soluciones Prebienestar SAS</strong> para recolectar, almacenar y tratar mis datos de contacto y los resultados de este autodiagnóstico con el fin de generar el informe ejecutivo, brindar retroalimentación consultiva y compartir información sobre soluciones de Talento Humano, Bienestar y SST.
+                <button
+                  type="button"
+                  id="openDataPolicyModalBtn"
+                  class="text-teal-700 hover:text-teal-900 font-bold underline ml-1 cursor-pointer"
+                >
+                  Ver aviso de privacidad y derechos de Habeas Data
+                </button>
+                <span class="text-rose-600 font-bold">*</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <button
+              type="button"
+              id="backToWelcomeBtn"
+              class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
+            >
+              ← Volver al inicio
+            </button>
+
+            <button
+              type="button"
+              id="goToPillar1Btn"
+              class="px-6 py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer"
+            >
+              Continuar al Pilar 1: Atracción y Selección →
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDataPolicyModal() {
+      if (!appState.showDataPolicyModal) return '';
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 fade-in no-print" role="dialog" aria-modal="true" aria-labelledby="dataPolicyModalTitle">
+          <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-brand-950 text-white flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-300">Cumplimiento Legal • Colombia</span>
+                <h3 id="dataPolicyModalTitle" class="text-base sm:text-lg font-bold">Aviso de Privacidad y Tratamiento de Datos Personales</h3>
+              </div>
+              <button
+                type="button"
+                id="closeDataPolicyModalBtn"
+                class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer"
+                aria-label="Cerrar aviso de privacidad"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p>
+                En cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong>, el <strong>Decreto Reglamentario 1377 de 2013</strong> y demás normas concordantes sobre Protección de Datos Personales en Colombia, <strong>SOLUCIONES PREBIENESTAR SAS</strong>, en calidad de Responsable del Tratamiento, informa a los titulares de los datos lo siguiente:
+              </p>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 text-xs">
+                <p><strong>Responsable del Tratamiento:</strong> Soluciones Prebienestar SAS</p>
+                <p><strong>Sitio Web:</strong> www.solucionesprebienestar.com</p>
+                <p><strong>Canal de Atención al Titular:</strong> +57 320 396 8660</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1">1. Finalidades del Tratamiento</h4>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li>Procesar las respuestas del <em>Autodiagnóstico Estratégico de Talento, Bienestar y Cultura 2027</em> para generar el Mini-Informe Ejecutivo de madurez organizacional.</li>
+                  <li>Contactar al representante de la empresa vía correo electrónico, llamada o WhatsApp para entregar retroalimentación técnica y coordinar sesiones diagnósticas.</li>
+                  <li>Realizar análisis estadísticos agregados y anonimizados sobre el estado de madurez de las Mipymes en Colombia.</li>
+                  <li>Enviar información académica, invitaciones a eventos y propuestas comerciales de consultoría en Gestión Humana, Bienestar, SST y Transformación Organizacional.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1">2. Derechos del Titular (Habeas Data)</h4>
+                <p>
+                  Como titular de la información, usted tiene derecho a <strong>conocer, actualizar, rectificar y suprimir</strong> sus datos personales, solicitar prueba de la autorización otorgada, ser informado sobre el uso dado a sus datos y <strong>revocar esta autorización</strong> en cualquier momento cuando no exista un deber legal o contractual que lo impida.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-slate-900 mb-1">3. Seguridad y Confidencialidad</h4>
+                <p>
+                  Soluciones Prebienestar SAS adopta medidas técnicas y administrativas razonables para proteger los datos suministrados contra acceso no autorizado, pérdida o adulteración, y no comercializa ni cede bases de datos personales a terceros ajenos a la prestación de sus servicios de consultoría.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+              <button
+                type="button"
+                id="closeDataPolicyFooterBtn"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold cursor-pointer"
+              >
+                Cerrar
+              </button>
+              <button
+                type="button"
+                id="acceptDataPolicyFromModalBtn"
+                class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                Aceptar y autorizar tratamiento
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminLoginModal() {
+      if (!appState.showAdminLoginModal) return '';
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 fade-in no-print" role="dialog" aria-modal="true" aria-labelledby="adminLoginModalTitle">
+          <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-brand-950 text-white flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-300">Acceso Restringido</span>
+                <h3 id="adminLoginModalTitle" class="text-base sm:text-lg font-bold">Panel de Consultores Prebienestar</h3>
+              </div>
+              <button
+                type="button"
+                id="closeAdminLoginModalBtn"
+                class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer"
+                aria-label="Cerrar"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form id="adminLoginForm" class="p-6 space-y-4">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Por protección de datos personales (Ley 1581 de 2012), los resultados consolidados y leads están reservados para el equipo consultor de <strong>Soluciones Prebienestar SAS</strong>.
+              </p>
+
+              <div>
+                <label for="adminPasscodeInput" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+                  Clave interna del equipo
+                </label>
+                <input
+                  id="adminPasscodeInput"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Ingresa la clave de acceso..."
+                  class="w-full rounded-xl border ${appState.adminLoginError ? 'border-rose-500 ring-2 ring-rose-200' : 'border-slate-300'} px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+                ${
+                  appState.adminLoginError
+                    ? `<p class="text-xs font-semibold text-rose-600 mt-1.5">${escapeHtml(appState.adminLoginError)}</p>`
+                    : `<p class="text-[11px] text-slate-500 mt-1.5">Clave predeterminada: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">prebienestar2027</code></p>`
+                }
+              </div>
+
+              <div class="pt-2 flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  id="cancelAdminLoginBtn"
+                  class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold cursor-pointer"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold cursor-pointer"
+                >
+                  Ingresar al Panel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPillarStepView(pillarIndex) {
+      const pillar = PILLARS[pillarIndex];
+      if (!pillar) return '';
+
+      const isLastPillar = pillarIndex === PILLARS.length - 1;
+
+      return `
+        <section class="fade-in space-y-6">
+          <!-- Encabezado del Pilar -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-full">
+                Pilar ${pillar.stepNumber} de 5 • ${pillar.questions.length} preguntas
+              </span>
+              <span class="text-xs font-semibold text-brand-800 bg-slate-100 px-3 py-1 rounded-full">
+                ${escapeHtml(pillar.portfolioLine)}
+              </span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${escapeHtml(pillar.title)}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(pillar.subtitle)}</p>
+
+            <!-- Leyenda compacta de escala 1 a 4 -->
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+              ${SCALE_OPTIONS.map(
+                (opt) => `
+                <div class="text-xs">
+                  <span class="font-bold text-brand-900">${escapeHtml(opt.shortLabel)}:</span>
+                  <span class="text-slate-600"> ${escapeHtml(opt.desc)}</span>
+                </div>
+              `
+              ).join('')}
+            </div>
+          </div>
+
+          <!-- Preguntas del Pilar -->
+          <div class="space-y-4">
+            ${pillar.questions
+              .map((q, idx) => {
+                const currentVal = appState.answers[q.id];
+                return `
+                  <div class="bg-white border ${currentVal ? 'border-teal-300/90' : 'border-slate-200'} rounded-2xl p-5 sm:p-6 shadow-sm transition-colors">
+                    <div class="flex items-start gap-3 mb-4">
+                      <span class="w-7 h-7 rounded-xl bg-brand-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        ${idx + 1}
+                      </span>
+                      <p class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
+                        ${escapeHtml(q.text)}
+                      </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                      ${SCALE_OPTIONS.map((opt) => {
+                        const isSelected = currentVal === opt.value;
+                        return `
+                          <button
+                            type="button"
+                            data-qid="${escapeHtml(q.id)}"
+                            data-qval="${opt.value}"
+                            aria-pressed="${isSelected}"
+                            class="text-left p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-1 ${
+                              isSelected
+                                ? 'bg-teal-600 text-white border-teal-600 shadow-sm ring-2 ring-teal-500/30'
+                                : 'bg-slate-50/80 hover:bg-teal-50/70 text-slate-800 border-slate-200 hover:border-teal-400'
+                            }"
+                          >
+                            <div class="flex items-center justify-between w-full">
+                              <span class="text-xs font-extrabold uppercase tracking-wide">
+                                Nivel ${opt.value}
+                              </span>
+                              <span class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px] font-bold ${
+                                isSelected
+                                  ? 'bg-white text-teal-700 border-white'
+                                  : 'border-slate-400 text-transparent'
+                              }">
+                                ✓
+                              </span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold leading-tight">
+                              ${escapeHtml(opt.title)}
+                            </div>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- Botones de Navegación -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-sm">
+            <button
+              type="button"
+              id="prevStepBtn"
+              class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
+            >
+              ← Anterior
+            </button>
+
+            <button
+              type="button"
+              id="nextStepBtn"
+              class="px-6 py-3 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer"
+            >
+              ${isLastPillar ? 'Ir al Reto 2027 y Generar Informe →' : `Continuar al Pilar ${pillar.stepNumber + 1} →`}
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderChallengeAndSubmitView() {
+      const answered = getAnsweredCount();
+      const missingCount = 16 - answered;
+
+      return `
+        <section class="fade-in bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="border-b border-slate-100 pb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Cierre Estratégico • Proyección 2027</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+              ¿Cuál es el reto o dolor principal de tu empresa de cara al 2027?
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Comparte en tus propias palabras qué situación de talento, rotación, liderazgo, clima, seguridad o crecimiento te gustaría resolver prioritariamente. Este texto quedará reflejado en tu Mini-Informe Ejecutivo.
+            </p>
+          </div>
+
+          <div>
+            <label for="challenge2027Input" class="block text-xs sm:text-sm font-semibold text-slate-800 mb-2">
+              Reto o prioridad clave para 2027 (opcional pero recomendado)
+            </label>
+            <textarea
+              id="challenge2027Input"
+              rows="4"
+              placeholder="Ej. Necesitamos reducir la rotación en los primeros 6 meses, ordenar responsabilidades de los mandos medios y fortalecer el bienestar del equipo mientras ampliamos nuestra operación..."
+              class="w-full rounded-2xl border border-slate-300 p-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+            >${escapeHtml(appState.challenge2027)}</textarea>
+          </div>
+
+          ${
+            missingCount > 0
+              ? `<div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="text-xs sm:text-sm text-amber-900">
+                    <strong>Aviso:</strong> Tienes <strong>${missingCount}</strong> ${missingCount === 1 ? 'pregunta sin responder' : 'preguntas sin responder'}. Puedes completarlas o generar el informe ahora (las preguntas pendientes tomarán el nivel base 1 para el cálculo).
+                  </div>
+                  <button
+                    type="button"
+                    id="jumpToFirstMissingBtn"
+                    class="text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-xl shrink-0 transition-colors cursor-pointer"
+                  >
+                    Completar pendientes
+                  </button>
+                </div>`
+              : `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm text-emerald-900 font-medium">
+                  ✓ Has completado las 16 preguntas del diagnóstico. Tu Mini-Informe Ejecutivo está listo para generarse.
+                </div>`
+          }
+
+          <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <button
+              type="button"
+              id="backToPillar5Btn"
+              class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
+            >
+              ← Volver al Pilar 5
+            </button>
+
+            <button
+              type="button"
+              id="generateReportBtn"
+              class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white text-sm sm:text-base font-bold shadow-md transition-all cursor-pointer"
+            >
+              Guardar y Generar Mini-Informe Ejecutivo →
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAdminLeadsView() {
+      const filtered = cloudSubmissions.filter((item) => {
+        const matchesStatus = adminFilterStatus === 'ALL' || (item.followUpStatus || 'Nuevo lead') === adminFilterStatus;
+        const q = adminSearchTerm.trim().toLowerCase();
+        if (!q) return matchesStatus;
+        const haystack = [
+          item.companyName,
+          item.leaderName,
+          item.email,
+          item.whatsapp,
+          item.sector,
+          item.topOpportunityTitle
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return matchesStatus && haystack.includes(q);
+      });
+
+      const selectedRecord = cloudSubmissions.find((x) => x.id === selectedAdminSubmissionId) || null;
+      const avgGlobal =
+        cloudSubmissions.length > 0
+          ? Math.round(cloudSubmissions.reduce((acc, item) => acc + (Number(item.globalPct) || 0), 0) / cloudSubmissions.length)
+          : 0;
+
+      return `
+        <section class="fade-in space-y-6">
+          <!-- Cabecera Panel Prebienestar -->
+          <div class="bg-brand-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-3">
+                ${renderOfficialPrebienestarLogo('header')}
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-300 bg-teal-500/20 border border-teal-400/30 px-3 py-1 rounded-full">
+                  Base de Datos en la Nube • Equipo Prebienestar
+                </span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold">Resultados y Leads Recibidos (2027)</h1>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+                Cada vez que una empresa finaliza el autodiagnóstico, sus resultados, datos de contacto y marca de autorización de Habeas Data quedan registrados aquí en tiempo real.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                id="exportCsvBtn"
+                class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-brand-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              >
+                Exportar Excel / CSV
+              </button>
+              <button
+                type="button"
+                id="lockAdminSessionBtn"
+                class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Bloquear panel
+              </button>
+              <button
+                type="button"
+                id="closeAdminViewBtn"
+                class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                ← Volver al Diagnóstico
+              </button>
+            </div>
+          </div>
+
+          <!-- KPIs Rápidos -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Empresas Diagnosticadas</div>
+              <div class="text-3xl font-extrabold text-brand-900 mt-1">${cloudSubmissions.length}</div>
+              <div class="text-xs text-teal-700 font-medium mt-1">
+                ${cloudStatus === 'ready' ? '● Conectado en tiempo real' : '● Modo sin conexión'}
+              </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Madurez Promedio Mipymes</div>
+              <div class="text-3xl font-extrabold text-teal-700 mt-1">${avgGlobal}%</div>
+              <div class="text-xs text-slate-500 mt-1">Índice consolidado de diagnósticos</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Pendientes de Contacto</div>
+              <div class="text-3xl font-extrabold text-amber-600 mt-1">
+                ${cloudSubmissions.filter((x) => (x.followUpStatus || 'Nuevo lead') === 'Nuevo lead').length}
+              </div>
+              <div class="text-xs text-slate-500 mt-1">Leads listos para sesión de 20 min</div>
+            </div>
+          </div>
+
+          <!-- Filtros y Buscador -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <input
+              type="text"
+              id="adminSearchInput"
+              value="${escapeHtml(adminSearchTerm)}"
+              placeholder="Buscar por empresa, líder, correo, sector o brecha..."
+              class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+            <select
+              id="adminStatusFilter"
+              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+            >
+              <option value="ALL" ${adminFilterStatus === 'ALL' ? 'selected' : ''}>Todos los estados</option>
+              <option value="Nuevo lead" ${adminFilterStatus === 'Nuevo lead' ? 'selected' : ''}>Nuevo lead</option>
+              <option value="Contactado" ${adminFilterStatus === 'Contactado' ? 'selected' : ''}>Contactado</option>
+              <option value="Sesión agendada" ${adminFilterStatus === 'Sesión agendada' ? 'selected' : ''}>Sesión agendada</option>
+              <option value="Propuesta enviada" ${adminFilterStatus === 'Propuesta enviada' ? 'selected' : ''}>Propuesta enviada</option>
+            </select>
+          </div>
+
+          <!-- Listado de Diagnósticos -->
+          ${
+            filtered.length === 0
+              ? `<div class="bg-white border border-slate-200 rounded-3xl p-10 text-center space-y-2">
+                  <p class="text-base font-bold text-slate-800">Aún no hay diagnósticos registrados con ese filtro</p>
+                  <p class="text-xs sm:text-sm text-slate-500">Cuando un cliente complete el formulario y genere su informe, aparecerá aquí automáticamente.</p>
+                </div>`
+              : `<div class="grid grid-cols-1 gap-4">
+                  ${filtered
+                    .map((item) => {
+                      const dateStr = item.createdAt
+                        ? new Date(item.createdAt).toLocaleString('es-CO', {
+                            dateStyle: 'medium',
+                            timeStyle: 'short'
+                          })
+                        : 'Fecha reciente';
+                      const waDirect = item.whatsapp
+                        ? `https://wa.me/${item.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+                            `Hola ${item.leaderName || ''}, te saluda el equipo de Soluciones Prebienestar SAS. Revisamos los resultados del Autodiagnóstico Estratégico 2027 de ${item.companyName} (${item.globalPct}% - ${item.globalLevelLabel}) y nos encantaría conversar 15 minutos sobre cómo fortalecer ${item.topOpportunityTitle}.`
+                          )}`
+                        : null;
+
+                      return `
+                        <article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:border-teal-400 transition-colors space-y-4">
+                          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                              <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(item.companyName)}</h3>
+                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                                  ${item.globalPct}% • ${escapeHtml(item.globalLevelLabel || '')}
+                                </span>
+                                ${
+                                  item.dataPolicyAccepted
+                                    ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Datos autorizados</span>`
+                                    : ''
+                                }
+                              </div>
+                              <p class="text-xs sm:text-sm text-slate-700">
+                                <strong>${escapeHtml(item.leaderName || 'Contacto')}</strong> ${item.leaderRole ? `(${escapeHtml(item.leaderRole)})` : ''} • ${escapeHtml(item.email || 'Sin correo')} ${item.whatsapp ? `• ${escapeHtml(item.whatsapp)}` : ''}
+                              </p>
+                              <p class="text-xs text-slate-500">
+                                ${escapeHtml(item.sector || 'Sector no especificado')} ${item.size ? `• ${escapeHtml(item.size)} col.` : ''} • Registrado: ${escapeHtml(dateStr)}
+                              </p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                              <select
+                                data-status-doc="${escapeHtml(item.id)}"
+                                aria-label="Cambiar estado de seguimiento"
+                                class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-50 cursor-pointer"
+                              >
+                                ${['Nuevo lead', 'Contactado', 'Sesión agendada', 'Propuesta enviada']
+                                  .map(
+                                    (st) =>
+                                      `<option value="${st}" ${(item.followUpStatus || 'Nuevo lead') === st ? 'selected' : ''}>${st}</option>`
+                                  )
+                                  .join('')}
+                              </select>
+
+                              ${
+                                waDirect
+                                  ? `<a
+                                      href="${waDirect}"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+                                    >
+                                      WhatsApp
+                                    </a>`
+                                  : ''
+                              }
+
+                              <button
+                                type="button"
+                                data-inspect-doc="${escapeHtml(item.id)}"
+                                class="px-3 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold cursor-pointer"
+                              >
+                                ${selectedRecord && selectedRecord.id === item.id ? 'Ocultar detalle' : 'Ver detalle'}
+                              </button>
+                            </div>
+                          </div>
+
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div>
+                              <span class="font-bold text-amber-800">Brecha #1:</span> ${escapeHtml(item.topOpportunityTitle || '-')} (${item.topOpportunityPct || 0}%)
+                            </div>
+                            <div>
+                              <span class="font-bold text-emerald-800">Fortaleza #1:</span> ${escapeHtml(item.topStrengthTitle || '-')} (${item.topStrengthPct || 0}%)
+                            </div>
+                          </div>
+
+                          ${
+                            selectedRecord && selectedRecord.id === item.id
+                              ? `<div class="border-t border-slate-200 pt-4 space-y-3 text-xs sm:text-sm">
+                                  ${
+                                    item.challenge2027
+                                      ? `<div class="bg-teal-50/60 border-l-4 border-teal-600 p-3 rounded-r-xl">
+                                          <strong class="text-slate-900">Reto 2027 expresado:</strong>
+                                          <p class="text-slate-700 italic mt-1">"${escapeHtml(item.challenge2027)}"</p>
+                                        </div>`
+                                      : ''
+                                  }
+                                  <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                                    ${(() => {
+                                      try {
+                                        const pillarsArr = JSON.parse(item.pillarScoresJson || '[]');
+                                        return pillarsArr
+                                          .map(
+                                            (p) => `
+                                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                                              <div class="font-bold text-slate-800 text-xs">${escapeHtml(p.shortName)}</div>
+                                              <div class="text-base font-extrabold text-teal-700 mt-0.5">${p.pct}%</div>
+                                              <div class="text-[11px] text-slate-500">${escapeHtml(p.level)}</div>
+                                            </div>
+                                          `
+                                          )
+                                          .join('');
+                                      } catch (e) {
+                                        return '';
+                                      }
+                                    })()}
+                                  </div>
+                                  <div class="flex justify-end">
+                                    <button
+                                      type="button"
+                                      data-delete-doc="${escapeHtml(item.id)}"
+                                      class="text-xs font-semibold text-rose-600 hover:text-rose-800 underline cursor-pointer"
+                                    >
+                                      Eliminar registro
+                                    </button>
+                                  </div>
+                                </div>`
+                              : ''
+                          }
+                        </article>
+                      `;
+                    })
+                    .join('')}
+                </div>`
+          }
+        </section>
+      `;
+    }
+
+    function exportSubmissionsToCsv() {
+      if (cloudSubmissions.length === 0) {
+        showToast('No hay registros disponibles para exportar.', 'warn');
+        return;
+      }
+
+      const headers = [
+        'Fecha',
+        'Empresa',
+        'Contacto',
+        'Cargo',
+        'Correo',
+        'WhatsApp',
+        'Sector',
+        'Tamano',
+        'Autorizacion_Datos_Ley1581',
+        'Puntaje_Global_%',
+        'Nivel_Madurez',
+        'Brecha_Principal',
+        'Fortaleza_Principal',
+        'Reto_2027',
+        'Estado_Seguimiento'
+      ];
+
+      const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+      const rows = cloudSubmissions.map((item) => [
+        item.createdAt || '',
+        item.companyName || '',
+        item.leaderName || '',
+        item.leaderRole || '',
+        item.email || '',
+        item.whatsapp || '',
+        item.sector || '',
+        item.size || '',
+        item.dataPolicyAccepted ? 'SI' : 'NO',
+        item.globalPct ?? '',
+        item.globalLevelLabel || '',
+        `${item.topOpportunityTitle || ''} (${item.topOpportunityPct ?? 0}%)`,
+        `${item.topStrengthTitle || ''} (${item.topStrengthPct ?? 0}%)`,
+        item.challenge2027 || '',
+        item.followUpStatus || 'Nuevo lead'
+      ]);
+
+      const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...rows.map((r) => r.map(escapeCsv).join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `diagnosticos_prebienestar_2027_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Archivo CSV descargado correctamente.', 'success');
+    }
+
+    function renderExecutiveReportView() {
+      const diag = computeFullDiagnosis();
+      const c = appState.company;
+      const waUrl = buildWhatsAppReviewUrl(diag);
+
+      const companyTitle = c.companyName.trim() || 'Tu Organización';
+      const leaderLine = [c.leaderName.trim(), c.leaderRole.trim()].filter(Boolean).join(' • ');
+      const metaLine = [
+        c.sector || null,
+        c.size ? `Tamaño: ${c.size} colaboradores` : null,
+        c.email || null,
+        c.whatsapp || null
+      ]
+        .filter(Boolean)
+        .join('  |  ');
+
+      return `
+        <section id="executiveReportSection" class="fade-in space-y-6">
+          <!-- Barra de Acciones Superiores (No se imprime) -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Resultado Instantáneo • Edición 2027</span>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Mini-Informe Ejecutivo de Madurez</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="editAnswersBtn"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Editar respuestas
+              </button>
+              <button
+                type="button"
+                id="printReportBtn"
+                class="px-4 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Imprimir / Guardar PDF
+              </button>
+              <a
+                href="${waUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors inline-flex items-center gap-1.5"
+              >
+                <span>Solicitar revisión de 20 min por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Encabezado del Informe -->
+          <div class="bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg print-shadow-none">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center gap-3">
+                  ${renderOfficialPrebienestarLogo('report')}
+                  <span class="text-xs font-bold uppercase tracking-widest text-teal-300">
+                    Autodiagnóstico Estratégico 2027
+                  </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  ${escapeHtml(companyTitle)}
+                </h1>
+                ${leaderLine ? `<p class="text-sm text-slate-100 font-medium">${escapeHtml(leaderLine)}</p>` : ''}
+                ${metaLine ? `<p class="text-xs text-slate-300">${escapeHtml(metaLine)}</p>` : ''}
+              </div>
+
+              <!-- Puntaje Global -->
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-5 min-w-[240px] text-center lg:text-left">
+                <div class="text-xs uppercase tracking-wider text-teal-200 font-semibold">Puntaje Global de Madurez</div>
+                <div class="flex items-baseline justify-center lg:justify-start gap-2 mt-1">
+                  <span class="text-4xl sm:text-5xl font-extrabold text-white">${diag.globalPct}%</span>
+                  <span class="text-xs text-slate-300">(${diag.totalScore}/${diag.maxTotalScore} pts • Prom. ${diag.globalAvg}/4)</span>
+                </div>
+                <div class="mt-2.5">
+                  <span class="inline-block text-xs font-bold px-3 py-1 rounded-full border ${diag.globalLevel.badgeClass}">
+                    Nivel: ${escapeHtml(diag.globalLevel.label)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-5 pt-4 border-t border-white/15 text-xs sm:text-sm text-slate-200 leading-relaxed">
+              ${escapeHtml(diag.globalLevel.summary)}
+            </p>
+          </div>
+
+          <!-- Radar y Barras por Pilar -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 print-break-inside-avoid">
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm print-shadow-none flex flex-col justify-center">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Mapa de Radar por Pilar</h3>
+              <p class="text-xs text-slate-600 mb-4">Visión equilibrada de los 5 frentes evaluados.</p>
+              ${renderRadarChartSVG(diag.pillarResults)}
+            </div>
+
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm print-shadow-none space-y-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Desempeño por Pilar Estratégico</h3>
+                <p class="text-xs text-slate-600">Porcentaje de madurez y promedio (sobre 4.0) en cada dimensión.</p>
+              </div>
+
+              <div class="space-y-4">
+                ${diag.pillarResults
+                  .map(
+                    (pr) => `
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                      <span class="font-bold text-slate-800">
+                        ${pr.stepNumber}. ${escapeHtml(pr.title)}
+                      </span>
+                      <span class="font-extrabold text-brand-900 shrink-0">
+                        ${pr.attainmentPct}% <span class="text-xs font-semibold text-slate-500">(${pr.avg}/4)</span>
+                      </span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        class="h-full ${pr.level.barClass} rounded-full transition-all duration-500"
+                        style="width: ${pr.attainmentPct}%"
+                      ></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500">
+                      <span>${escapeHtml(pr.portfolioLine)}</span>
+                      <span class="font-semibold text-slate-700">${escapeHtml(pr.level.label)}</span>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Reto Abierto 2027 + Síntesis de Prioridades -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 print-break-inside-avoid">
+            <div class="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm print-shadow-none space-y-3">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-800 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full">
+                Reto Declarado para 2027
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Foco expresado por la organización</h3>
+              ${
+                appState.challenge2027.trim()
+                  ? `<blockquote class="bg-slate-50 border-l-4 border-teal-600 rounded-r-2xl p-4 text-xs sm:text-sm text-slate-800 italic leading-relaxed">
+                      "${escapeHtml(appState.challenge2027.trim())}"
+                    </blockquote>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                      Para abordar este reto hacia 2027, conviene priorizar primero <strong>${escapeHtml(diag.topOpportunity.shortName)}</strong> (${diag.topOpportunity.attainmentPct}%) y <strong>${escapeHtml(diag.secondOpportunity.shortName)}</strong> (${diag.secondOpportunity.attainmentPct}%), apoyándose en la fortaleza actual de <strong>${escapeHtml(diag.topStrength.shortName)}</strong> (${diag.topStrength.attainmentPct}%).
+                    </p>`
+                  : `<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      No se registró un reto abierto adicional. Según el diagnóstico, la mayor oportunidad inmediata está en <strong>${escapeHtml(diag.topOpportunity.shortName)}</strong> (${diag.topOpportunity.attainmentPct}%), mientras que <strong>${escapeHtml(diag.topStrength.shortName)}</strong> (${diag.topStrength.attainmentPct}%) representa su base más sólida.
+                    </p>`
+              }
+            </div>
+
+            <div class="lg:col-span-6 bg-gradient-to-br from-teal-50/90 to-slate-50 border border-teal-200/80 rounded-3xl p-6 shadow-sm print-shadow-none space-y-3">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-800 bg-white px-3 py-1 rounded-full border border-teal-200">
+                Lectura Ejecutiva Rápida
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Dónde enfocar la energía en 2027</h3>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                <li>
+                  <strong class="text-emerald-800">Fortaleza principal:</strong> ${escapeHtml(diag.topStrength.title)} (${diag.topStrength.attainmentPct}%) — ${escapeHtml(diag.topStrength.strengthTip)}
+                </li>
+                <li>
+                  <strong class="text-amber-800">Brecha #1 a intervenir:</strong> ${escapeHtml(diag.topOpportunity.title)} (${diag.topOpportunity.attainmentPct}%) — ${escapeHtml(diag.topOpportunity.gapTip)}
+                </li>
+                <li>
+                  <strong class="text-brand-900">Siguiente paso sugerido:</strong> ${escapeHtml(diag.topOpportunity.recommendation)}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Diagnóstico Detallado por Pilar -->
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Análisis por Dimensión</span>
+              <h3 class="text-xl font-bold text-slate-900">Diagnóstico detallado y recomendaciones por pilar</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${diag.pillarResults
+                .map(
+                  (pr) => `
+                <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm print-shadow-none print-break-inside-avoid flex flex-col justify-between space-y-4">
+                  <div class="space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                          Pilar ${pr.stepNumber} • ${escapeHtml(pr.portfolioLine)}
+                        </span>
+                        <h4 class="text-base font-bold text-slate-900">${escapeHtml(pr.title)}</h4>
+                      </div>
+                      <span class="text-xs font-extrabold px-2.5 py-1 rounded-full border shrink-0 ${pr.level.badgeClass}">
+                        ${pr.attainmentPct}%
+                      </span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <strong>Lectura:</strong> ${pr.attainmentPct >= 60 ? escapeHtml(pr.strengthTip) : escapeHtml(pr.gapTip)}
+                    </p>
+
+                    <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+                      <div><strong class="text-slate-900">Aspecto más sólido:</strong> ${escapeHtml(pr.strongest.text)} (Nivel ${pr.strongest.score}/4)</div>
+                      <div><strong class="text-slate-900">Mayor brecha del pilar:</strong> ${escapeHtml(pr.weakest.text)} (Nivel ${pr.weakest.score}/4)</div>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-slate-100">
+                    <p class="text-xs text-brand-900 font-semibold leading-relaxed">
+                      <span class="text-teal-700 font-bold">Acción recomendada 2027:</span> ${escapeHtml(pr.recommendation)}
+                    </p>
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Conexión con Soluciones Prebienestar y CTA Final -->
+          <div class="bg-brand-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl print-shadow-none print-break-inside-avoid space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-300">
+                  Soluciones Prebienestar • Acompañamiento a la Medida
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold">
+                  ¿Revisamos juntos estos resultados en 20 minutos?
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Nuestro equipo de consultores especialistas —incluyendo a <strong>Luis Carlos Pérez</strong>, <strong>Lady Johana Suárez</strong> y <strong>Fernando Bermúdez</strong>— ayuda a las Mipymes a convertir estos hallazgos en planes prácticos de talento, bienestar, SST y transformación para 2027.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 no-print">
+                <a
+                  href="${waUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-brand-950 font-extrabold text-sm px-5 py-3.5 rounded-2xl shadow-lg transition-colors"
+                >
+                  <span>Agendar Revisión de 20 Min (+57 320 396 8660)</span>
+                </a>
+                <a
+                  href="https://www.solucionesprebienestar.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-5 py-3 rounded-2xl transition-colors"
+                >
+                  <span>Explorar www.solucionesprebienestar.com</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/15 text-xs">
+              <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                <div class="font-bold text-teal-300 mb-1">Gestión Integral del Talento Humano</div>
+                <p class="text-slate-200 leading-relaxed">Atracción, selección por competencias, diseño de cargos, onboarding, desempeño y planes de desarrollo.</p>
+              </div>
+              <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                <div class="font-bold text-teal-300 mb-1">SST, Bienestar y Cultura Organizacional</div>
+                <p class="text-slate-200 leading-relaxed">Bienestar laboral, clima organizacional, prevención de riesgo psicosocial, liderazgo y cultura preventiva.</p>
+              </div>
+              <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                <div class="font-bold text-teal-300 mb-1">Innovación, Sostenibilidad y Transformación</div>
+                <p class="text-slate-200 leading-relaxed">Acompañamiento al cambio, mejora de procesos, sostenibilidad organizacional y preparación estratégica 2027.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 7. RENDERIZADO PRINCIPAL Y MANEJO DE EVENTOS
+    // =========================================================================
+
+    function renderHeaderBrand() {
+      const container = document.getElementById('headerLogoContainer');
+      if (container) {
+        container.innerHTML = renderOfficialPrebienestarLogo('header');
+      }
+    }
+
+    function renderApp() {
+      renderHeaderBrand();
+      updateLeadsBadge();
+      const root = document.getElementById('appRoot');
+      if (!root) return;
+
+      let bodyHtml = '';
+      if (appState.adminViewOpen && isAdminAuthenticated) {
+        bodyHtml = renderAdminLeadsView();
+      } else if (appState.reportGenerated) {
+        bodyHtml = renderExecutiveReportView();
+      } else if (appState.currentStep === 0) {
+        bodyHtml = renderWelcomeView();
+      } else if (appState.currentStep === 1) {
+        bodyHtml = renderStepIndicator() + renderCompanyStepView();
+      } else if (appState.currentStep >= 2 && appState.currentStep <= 6) {
+        bodyHtml = renderStepIndicator() + renderPillarStepView(appState.currentStep - 2);
+      } else {
+        bodyHtml = renderStepIndicator() + renderChallengeAndSubmitView();
+      }
+
+      root.innerHTML = bodyHtml + renderDataPolicyModal() + renderAdminLoginModal();
+      bindEvents();
+    }
+
+    function navigateToStep(step) {
+      appState.adminViewOpen = false;
+      appState.reportGenerated = false;
+      appState.currentStep = Math.max(0, Math.min(TOTAL_STEPS, step));
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bindEvents() {
+      // Iniciar o continuar desde bienvenida
+      const startBtn = document.getElementById('startDiagnosisBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          const targetStep = appState.currentStep === 0 ? 1 : appState.currentStep;
+          navigateToStep(targetStep);
+        });
+      }
+
+      const viewSavedReportBtn = document.getElementById('viewSavedReportBtn');
+      if (viewSavedReportBtn) {
+        viewSavedReportBtn.addEventListener('click', () => {
+          appState.reportGenerated = true;
+          saveState();
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Saltos rápidos desde barra de pasos
+      document.querySelectorAll('[data-jump-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stepNum = Number(btn.getAttribute('data-jump-step'));
+          navigateToStep(stepNum);
+        });
+      });
+
+      // Campos de empresa (Paso 1)
+      const bindCompanyInput = (id, field) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          appState.company[field] = e.target.value;
+          saveState();
+        });
+        el.addEventListener('change', (e) => {
+          appState.company[field] = e.target.value;
+          saveState();
+        });
+      };
+
+      bindCompanyInput('companyNameInput', 'companyName');
+      bindCompanyInput('sectorSelect', 'sector');
+      bindCompanyInput('leaderNameInput', 'leaderName');
+      bindCompanyInput('leaderRoleInput', 'leaderRole');
+      bindCompanyInput('emailInput', 'email');
+      bindCompanyInput('whatsappInput', 'whatsapp');
+
+      document.querySelectorAll('[data-company-size]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.getAttribute('data-company-size') || '';
+          appState.company.size = appState.company.size === chosen ? '' : chosen;
+          saveState();
+          renderApp();
+        });
+      });
+
+      const backToWelcomeBtn = document.getElementById('backToWelcomeBtn');
+      if (backToWelcomeBtn) {
+        backToWelcomeBtn.addEventListener('click', () => navigateToStep(0));
+      }
+
+      const dataPolicyCheckbox = document.getElementById('dataPolicyCheckbox');
+      if (dataPolicyCheckbox) {
+        dataPolicyCheckbox.addEventListener('change', (e) => {
+          appState.dataPolicyAccepted = Boolean(e.target.checked);
+          appState.dataPolicyAcceptedAt = appState.dataPolicyAccepted ? new Date().toISOString() : null;
+          renderApp();
+        });
+      }
+
+      const openDataPolicyModalBtn = document.getElementById('openDataPolicyModalBtn');
+      if (openDataPolicyModalBtn) {
+        openDataPolicyModalBtn.addEventListener('click', () => {
+          appState.showDataPolicyModal = true;
+          renderApp();
+        });
+      }
+
+      const closeModalFn = () => {
+        appState.showDataPolicyModal = false;
+        renderApp();
+      };
+      document.getElementById('closeDataPolicyModalBtn')?.addEventListener('click', closeModalFn);
+      document.getElementById('closeDataPolicyFooterBtn')?.addEventListener('click', closeModalFn);
+      document.getElementById('acceptDataPolicyFromModalBtn')?.addEventListener('click', () => {
+        appState.dataPolicyAccepted = true;
+        appState.dataPolicyAcceptedAt = new Date().toISOString();
+        appState.showDataPolicyModal = false;
+        renderApp();
+        showToast('Autorización de tratamiento de datos registrada.', 'success');
+      });
+
+      const goToPillar1Btn = document.getElementById('goToPillar1Btn');
+      if (goToPillar1Btn) {
+        goToPillar1Btn.addEventListener('click', () => {
+          if (!appState.company.companyName.trim() || !appState.company.leaderName.trim() || !appState.company.email.trim()) {
+            showToast('Por favor completa el nombre de la empresa, tu nombre y el correo de contacto.', 'warn');
+            return;
+          }
+          if (!appState.dataPolicyAccepted) {
+            showToast('Debes aceptar la autorización de tratamiento de datos personales (Ley 1581 de 2012) para continuar.', 'warn');
+            return;
+          }
+          navigateToStep(2);
+        });
+      }
+
+      // Respuestas en escala de 1 a 4 (Pilares 1 a 5)
+      document.querySelectorAll('[data-qid][data-qval]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-qid');
+          const qval = Number(btn.getAttribute('data-qval'));
+          if (!qid || !(qval >= 1 && qval <= 4)) return;
+
+          appState.answers[qid] = qval;
+          saveState();
+          renderApp();
+        });
+      });
+
+      const prevStepBtn = document.getElementById('prevStepBtn');
+      if (prevStepBtn) {
+        prevStepBtn.addEventListener('click', () => navigateToStep(appState.currentStep - 1));
+      }
+
+      const nextStepBtn = document.getElementById('nextStepBtn');
+      if (nextStepBtn) {
+        nextStepBtn.addEventListener('click', () => {
+          // Verificar si hay preguntas sin responder en el pilar actual para notificar amablemente
+          const pillarIdx = appState.currentStep - 2;
+          const pillar = PILLARS[pillarIdx];
+          if (pillar) {
+            const unanswered = pillar.questions.filter((q) => !appState.answers[q.id]);
+            if (unanswered.length > 0) {
+              showToast(
+                `Avanzaste con ${unanswered.length} ${unanswered.length === 1 ? 'pregunta pendiente' : 'preguntas pendientes'} en este pilar. Puedes volver cuando gustes.`,
+                'info'
+              );
+            }
+          }
+          navigateToStep(appState.currentStep + 1);
+        });
+      }
+
+      // Reto 2027 (Paso 7)
+      const challengeInput = document.getElementById('challenge2027Input');
+      if (challengeInput) {
+        challengeInput.addEventListener('input', (e) => {
+          appState.challenge2027 = e.target.value;
+          saveState();
+        });
+      }
+
+      const backToPillar5Btn = document.getElementById('backToPillar5Btn');
+      if (backToPillar5Btn) {
+        backToPillar5Btn.addEventListener('click', () => navigateToStep(6));
+      }
+
+      const jumpToFirstMissingBtn = document.getElementById('jumpToFirstMissingBtn');
+      if (jumpToFirstMissingBtn) {
+        jumpToFirstMissingBtn.addEventListener('click', () => {
+          for (let i = 0; i < PILLARS.length; i++) {
+            const hasMissing = PILLARS[i].questions.some((q) => !appState.answers[q.id]);
+            if (hasMissing) {
+              navigateToStep(i + 2);
+              return;
+            }
+          }
+        });
+      }
+
+      const generateReportBtn = document.getElementById('generateReportBtn');
+      if (generateReportBtn) {
+        generateReportBtn.addEventListener('click', async () => {
+          if (!appState.dataPolicyAccepted) {
+            showToast('Por favor acepta primero la autorización de tratamiento de datos en el Paso 1.', 'warn');
+            navigateToStep(1);
+            return;
+          }
+
+          generateReportBtn.disabled = true;
+          generateReportBtn.textContent = 'Guardando diagnóstico...';
+
+          const diag = computeFullDiagnosis();
+          const cloudRes = await saveDiagnosticToCloud(diag);
+
+          appState.reportGenerated = true;
+          appState.generatedAt = new Date().toISOString();
+          if (cloudRes.saved && cloudRes.id) {
+            appState.lastSavedCloudId = cloudRes.id;
+          }
+          saveState();
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          if (cloudRes.saved) {
+            showToast('Diagnóstico guardado en la nube y Mini-Informe Ejecutivo generado.', 'success');
+          } else {
+            showToast('Mini-Informe Ejecutivo generado correctamente.', 'success');
+          }
+        });
+      }
+
+      // Eventos vista administrativa de Resultados / Leads
+      document.getElementById('closeAdminViewBtn')?.addEventListener('click', () => {
+        appState.adminViewOpen = false;
+        renderApp();
+      });
+
+      document.getElementById('lockAdminSessionBtn')?.addEventListener('click', () => {
+        isAdminAuthenticated = false;
+        appState.adminViewOpen = false;
+        selectedAdminSubmissionId = null;
+        renderApp();
+        showToast('Sesión de consultor bloqueada.', 'info');
+      });
+
+      const closeAdminLoginFn = () => {
+        appState.showAdminLoginModal = false;
+        appState.adminLoginError = '';
+        renderApp();
+      };
+      document.getElementById('closeAdminLoginModalBtn')?.addEventListener('click', closeAdminLoginFn);
+      document.getElementById('cancelAdminLoginBtn')?.addEventListener('click', closeAdminLoginFn);
+
+      const adminLoginForm = document.getElementById('adminLoginForm');
+      if (adminLoginForm) {
+        adminLoginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('adminPasscodeInput');
+          const entered = (input?.value || '').trim();
+          if (entered === ADMIN_ACCESS_CODE) {
+            isAdminAuthenticated = true;
+            appState.showAdminLoginModal = false;
+            appState.adminLoginError = '';
+            appState.adminViewOpen = true;
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('Acceso concedido al panel de Resultados Prebienestar.', 'success');
+          } else {
+            appState.adminLoginError = 'Clave incorrecta. Verifica la clave interna del equipo.';
+            renderApp();
+            document.getElementById('adminPasscodeInput')?.focus();
+          }
+        });
+      }
+
+      document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
+        exportSubmissionsToCsv();
+      });
+
+      const adminSearchInput = document.getElementById('adminSearchInput');
+      if (adminSearchInput) {
+        adminSearchInput.addEventListener('input', (e) => {
+          adminSearchTerm = e.target.value;
+          renderApp();
+          const restoredInput = document.getElementById('adminSearchInput');
+          if (restoredInput) {
+            restoredInput.focus();
+            restoredInput.setSelectionRange(adminSearchTerm.length, adminSearchTerm.length);
+          }
+        });
+      }
+
+      const adminStatusFilter = document.getElementById('adminStatusFilter');
+      if (adminStatusFilter) {
+        adminStatusFilter.addEventListener('change', (e) => {
+          adminFilterStatus = e.target.value;
+          renderApp();
+        });
+      }
+
+      document.querySelectorAll('[data-status-doc]').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const docId = sel.getAttribute('data-status-doc');
+          updateSubmissionStatus(docId, e.target.value);
+        });
+      });
+
+      document.querySelectorAll('[data-inspect-doc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const docId = btn.getAttribute('data-inspect-doc');
+          selectedAdminSubmissionId = selectedAdminSubmissionId === docId ? null : docId;
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('[data-delete-doc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const docId = btn.getAttribute('data-delete-doc');
+          deleteSubmissionRecord(docId);
+        });
+      });
+
+      // Acciones del Mini-Informe
+      const editAnswersBtn = document.getElementById('editAnswersBtn');
+      if (editAnswersBtn) {
+        editAnswersBtn.addEventListener('click', () => {
+          navigateToStep(2);
+        });
+      }
+
+      const printReportBtn = document.getElementById('printReportBtn');
+      if (printReportBtn) {
+        printReportBtn.addEventListener('click', () => {
+          try {
+            window.print();
+          } catch (err) {
+            showToast('Usa el menú de tu navegador (Ctrl/Cmd + P) para guardar como PDF.', 'warn');
+          }
+        });
+      }
+    }
+
+    // Eventos globales del encabezado
+    document.getElementById('headerLogoBtn')?.addEventListener('click', () => {
+      navigateToStep(0);
+    });
+
+    document.getElementById('openLeadsAdminBtn')?.addEventListener('click', () => {
+      if (!isAdminAuthenticated) {
+        appState.showAdminLoginModal = true;
+        appState.adminLoginError = '';
+        renderApp();
+        setTimeout(() => document.getElementById('adminPasscodeInput')?.focus(), 50);
+        return;
+      }
+      appState.adminViewOpen = !appState.adminViewOpen;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('uploadLogoBtn')?.addEventListener('click', () => {
+      document.getElementById('customLogoInput')?.click();
+    });
+
+    document.getElementById('customLogoInput')?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Selecciona un archivo de imagen válido (PNG, JPG o SVG).', 'warn');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          customLogoDataUrl = reader.result;
+          renderApp();
+          showToast('Logo alternativo cargado en la vista previa actual.', 'success');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('resetAllBtn')?.addEventListener('click', () => {
+      customLogoDataUrl = '';
+      const fileInput = document.getElementById('customLogoInput');
+      if (fileInput) fileInput.value = '';
+      appState = getDefaultState();
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Diagnóstico reiniciado. Listo para una nueva evaluación.', 'info');
+    });
+
+    // Inicialización segura
+    document.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+      initCloudServices();
+    });
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      renderApp();
+      initCloudServices();
+    }
+  </script>
+</body>
+</html>
